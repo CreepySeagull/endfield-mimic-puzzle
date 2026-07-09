@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://csgb8agn2g2xj"]
+
+[ext_resource type="Script" uid="uid://dvisfnbwsva3h" path="res://scripts/LevelList.gd" id="1_e6mg0"]
+
+[node name="LevelLists" type="Control" unique_id=43443437]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e6mg0")
+
+[node name="Background" type="ColorRect" parent="." unique_id=621349678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13385063, 0.32367522, 0.45801735, 1)
+
+[node name="BackButton" type="Button" parent="." unique_id=1943914073]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 47.0
+offset_right = 190.0
+offset_bottom = 131.0
+theme_override_font_sizes/font_size = 30
+text = "返回"
+
+[node name="TitleLabel" type="Label" parent="." unique_id=2073434820]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 1920.0
+offset_bottom = 211.0
+theme_override_font_sizes/font_size = 48
+text = "正式关卡列表，暂且搁置于此"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelContainer" type="VBoxContainer" parent="." unique_id=541413886]
+layout_mode = 0
+offset_left = 235.0
+offset_top = 201.0
+offset_right = 635.0
+offset_bottom = 851.0
+alignment = 1
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

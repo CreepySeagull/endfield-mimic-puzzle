@@ -11,13 +11,13 @@ config_version=5
 [application]
 
 config/name="EndfieldMimicPuzzle"
-run/main_scene="res://endfield-mimic-puzzle/scenes/MainMenu.tscn"
+run/main_scene="res://scenes/MainMenu.tscn"
 config/features=PackedStringArray("4.6", "Mobile")
-config/icon="res://endfield-mimic-puzzle/icon.svg"
+config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*res://endfield-mimic-puzzle/scripts/Global.gd"
+Global="*res://scripts/Global.gd"
 
 [display]
 

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ciwv5b1q05423"]
+
+[node name="Preview" type="Control" unique_id=1169053323]
+layout_mode = 3
+anchors_preset = 0

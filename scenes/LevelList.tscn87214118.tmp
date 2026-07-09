@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://csgb8agn2g2xj"]
+
+[ext_resource type="Script" uid="uid://dvisfnbwsva3h" path="res://scripts/LevelList.gd" id="1_yqwle"]
+
+[node name="LevelList" type="Control" unique_id=977810305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqwle")
+
+[node name="Background" type="ColorRect" parent="." unique_id=835738594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=753187851]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 1920.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 48
+text = "关卡列表"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelContainer" type="VBoxContainer" parent="." unique_id=398557716]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 150.0
+offset_right = 1160.0
+offset_bottom = 800.0
+alignment = 1
+
+[node name="BackButton" type="Button" parent="." unique_id=1277773788]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 150.0
+offset_bottom = 80.0
+text = "返回"
+
+[node name="ModePanel" type="Panel" parent="." unique_id=1714383670]
+layout_mode = 0
+offset_left = 1500.0
+offset_top = 700.0
+offset_right = 1700.0
+offset_bottom = 900.0
+
+[node name="OfficialButton" type="Button" parent="ModePanel" unique_id=1762934728]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 150.0
+offset_bottom = 150.0
+text = "修复故障"
+flat = true
+
+[node name="CustomButton" type="Button" parent="ModePanel" unique_id=1496216825]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 170.0
+offset_right = 150.0
+offset_bottom = 270.0
+text = "自制关卡"
+flat = true
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

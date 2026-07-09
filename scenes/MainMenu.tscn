@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://57jehhtyoc52"]
+
+[ext_resource type="Script" uid="uid://df8rdp86k3qki" path="res://scripts/MainMenu.gd" id="1_yqorp"]
+
+[node name="MainManu" type="Control" unique_id=43443437]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqorp")
+
+[node name="Background" type="ColorRect" parent="." unique_id=621349678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18587309, 0.30911613, 0.3417918, 1)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=2073434820]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 1920.0
+offset_bottom = 303.0
+theme_override_font_sizes/font_size = 80
+text = "TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=265697706]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 716.0
+offset_right = 263.0
+offset_bottom = 794.0
+text = "ui之后添加，现在纯跳转
+"
+
+[node name="Button" type="Button" parent="." unique_id=89656198]
+layout_mode = 0
+offset_left = 858.0
+offset_top = 388.0
+offset_right = 1077.0
+offset_bottom = 485.0
+theme_override_font_sizes/font_size = 30
+text = "开始游玩"
+
+[node name="Button2" type="Button" parent="." unique_id=1824450917]
+layout_mode = 0
+offset_left = 856.0
+offset_top = 507.0
+offset_right = 1078.0
+offset_bottom = 594.0
+theme_override_font_sizes/font_size = 30
+text = "编辑关卡"
+
+[node name="Button3" type="Button" parent="." unique_id=1046297366]
+layout_mode = 0
+offset_left = 857.0
+offset_top = 625.0
+offset_right = 1072.0
+offset_bottom = 708.0
+theme_override_font_sizes/font_size = 30
+text = "创意工坊"
+
+[node name="Button4" type="Button" parent="." unique_id=1260220573]
+layout_mode = 0
+offset_left = 857.0
+offset_top = 738.0
+offset_right = 1077.0
+offset_bottom = 835.0
+theme_override_font_sizes/font_size = 30
+text = "我的蓝图"
+
+[connection signal="pressed" from="Button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_edit_button_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_level_list_button_pressed"]
+[connection signal="pressed" from="Button4" to="." method="_on_blueprint_button_pressed"]

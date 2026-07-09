@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cvdexqjck3vky"]
+
+[ext_resource type="Script" uid="uid://xu811qaddnki" path="res://scripts/Blueprint.gd" id="1_a6iqd"]
+
+[node name="Blueprint" type="Control" unique_id=43443437]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a6iqd")
+
+[node name="Background" type="ColorRect" parent="." unique_id=621349678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13385063, 0.32367522, 0.45801735, 1)
+
+[node name="BackButton" type="Button" parent="." unique_id=1943914073]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 47.0
+offset_right = 164.0
+offset_bottom = 78.0
+text = "返回"
+
+[node name="TitleLabel" type="Label" parent="." unique_id=2073434820]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 1920.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 48
+text = "蓝图界面（UI待添加）"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelContainer" type="VBoxContainer" parent="." unique_id=541413886]
+layout_mode = 0
+offset_left = 235.0
+offset_top = 201.0
+offset_right = 635.0
+offset_bottom = 851.0
+alignment = 1
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b0kydjt7lked7"]
+
+[ext_resource type="Script" uid="uid://bqdtsc0h0ergx" path="res://scripts/Block.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bcuicsq3tjyv7" path="res://assets/ui/lock.png" id="2"]
+
+[node name="BlockControl" type="Control" unique_id=1279183173]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 80.0
+offset_bottom = 80.0
+script = ExtResource("1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=469218731]
+editor_description = "基础方块"
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="LockIcon" type="TextureRect" parent="." unique_id=232256182]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
