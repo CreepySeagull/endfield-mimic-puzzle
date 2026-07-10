@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://thobxqk8joy7"]
 
 [ext_resource type="Script" uid="uid://bja0idtw8d2s5" path="res://scripts/EditorToolBar.gd" id="1_fxfkj"]
+[ext_resource type="Texture2D" uid="uid://cdj3bcuarbeyk" path="res://assets/blocks/yellow.png" id="2_bryqy"]
+[ext_resource type="Texture2D" uid="uid://culwvpfjw8477" path="res://assets/blocks/chartreuse.png" id="3_4j3qu"]
+[ext_resource type="Texture2D" uid="uid://fmkycwpb65rs" path="res://assets/blocks/green.png" id="4_h27ri"]
+[ext_resource type="Texture2D" uid="uid://bp8picsaid7wm" path="res://assets/blocks/blue.png" id="5_h27ri"]
+[ext_resource type="Texture2D" uid="uid://kfd3534uxo0m" path="res://assets/blocks/red.png" id="6_bm3ed"]
+[ext_resource type="Texture2D" uid="uid://cbxwf8hyouqa8" path="res://assets/blocks/orange.png" id="7_bm3ed"]
+[ext_resource type="Texture2D" uid="uid://bhebxca0jqgx" path="res://assets/blocks/corn.png" id="8_qc0l7"]
+[ext_resource type="Texture2D" uid="uid://d1dvm0ilbg2pv" path="res://assets/blocks/pink.png" id="9_8ywh5"]
+[ext_resource type="Texture2D" uid="uid://chnfsr4iexlj" path="res://assets/ui/Vector/Extra/icon_play_outline.svg" id="10_meqiy"]
+[ext_resource type="Texture2D" uid="uid://cyq87hbyv8op3" path="res://assets/ui/Vector/Extra/icon_repeat_outline.svg" id="10_qh4m3"]
 
 [node name="EditorToolBar" type="Control" unique_id=43443437]
+editor_description = "共 17 个子节点（4工具+1标签+8颜色+4操作）"
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,15 +21,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fxfkj")
-
-[node name="Background" type="ColorRect" parent="." unique_id=621349678]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.13385063, 0.32367522, 0.45801735, 1)
 
 [node name="BackButton" type="Button" parent="." unique_id=1943914073]
 layout_mode = 0
@@ -28,22 +30,184 @@ offset_right = 164.0
 offset_bottom = 78.0
 text = "返回"
 
-[node name="TitleLabel" type="Label" parent="." unique_id=2073434820]
+[node name="BrushButton" type="Button" parent="." unique_id=2119485279]
 layout_mode = 0
-offset_top = 50.0
-offset_right = 1920.0
-offset_bottom = 120.0
-theme_override_font_sizes/font_size = 48
-text = "蓝图界面（UI待添加）"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_left = 1433.0
+offset_top = 65.0
+offset_right = 1531.0
+offset_bottom = 123.0
+theme_override_font_sizes/font_size = 30
+text = "上色"
 
-[node name="LevelContainer" type="VBoxContainer" parent="." unique_id=541413886]
+[node name="EraserButton" type="Button" parent="." unique_id=809471166]
 layout_mode = 0
-offset_left = 235.0
-offset_top = 201.0
-offset_right = 635.0
-offset_bottom = 851.0
-alignment = 1
+offset_left = 1548.0
+offset_top = 65.0
+offset_right = 1646.0
+offset_bottom = 123.0
+theme_override_font_sizes/font_size = 30
+text = "擦除"
+
+[node name="LockButton" type="Button" parent="." unique_id=1744412625]
+layout_mode = 0
+offset_left = 1656.0
+offset_top = 65.0
+offset_right = 1754.0
+offset_bottom = 123.0
+theme_override_font_sizes/font_size = 30
+text = "锁定"
+
+[node name="CutButton" type="Button" parent="." unique_id=420973322]
+layout_mode = 0
+offset_left = 1771.0
+offset_top = 66.0
+offset_right = 1871.0
+offset_bottom = 122.0
+theme_override_font_sizes/font_size = 30
+text = "切割"
+
+[node name="Color1Button" type="Button" parent="." unique_id=1415639388]
+editor_description = "启用Expand Icon（Icon Behavior下）才能改变大小"
+layout_mode = 0
+offset_left = 1552.0
+offset_top = 152.0
+offset_right = 1602.0
+offset_bottom = 202.0
+icon = ExtResource("2_bryqy")
+expand_icon = true
+
+[node name="Color2Button" type="Button" parent="." unique_id=1241941530]
+editor_description = "启用Expand Icon（Icon Behavior下）才能改变大小"
+layout_mode = 0
+offset_left = 1430.0
+offset_top = 213.0
+offset_right = 1480.0
+offset_bottom = 263.0
+icon = ExtResource("3_4j3qu")
+expand_icon = true
+
+[node name="Color3Button" type="Button" parent="." unique_id=875719437]
+editor_description = "启用Expand Icon（Icon Behavior下）才能改变大小"
+layout_mode = 0
+offset_left = 1489.0
+offset_top = 213.0
+offset_right = 1539.0
+offset_bottom = 263.0
+icon = ExtResource("4_h27ri")
+expand_icon = true
+
+[node name="Color4Button" type="Button" parent="." unique_id=450550475]
+editor_description = "启用Expand Icon（Icon Behavior下）才能改变大小"
+layout_mode = 0
+offset_left = 1559.0
+offset_top = 217.0
+offset_right = 1609.0
+offset_bottom = 267.0
+icon = ExtResource("5_h27ri")
+expand_icon = true
+
+[node name="Color5Button" type="Button" parent="." unique_id=880227479]
+editor_description = "启用Expand Icon（Icon Behavior下）才能改变大小"
+layout_mode = 0
+offset_left = 1429.0
+offset_top = 151.0
+offset_right = 1479.0
+offset_bottom = 201.0
+icon = ExtResource("6_bm3ed")
+expand_icon = true
+
+[node name="Color6Button" type="Button" parent="." unique_id=1900803515]
+editor_description = "启用Expand Icon（Icon Behavior下）才能改变大小"
+layout_mode = 0
+offset_left = 1492.0
+offset_top = 155.0
+offset_right = 1542.0
+offset_bottom = 205.0
+icon = ExtResource("7_bm3ed")
+expand_icon = true
+
+[node name="Color7Button" type="Button" parent="." unique_id=43860789]
+editor_description = "启用Expand Icon（Icon Behavior下）才能改变大小"
+layout_mode = 0
+offset_left = 1613.0
+offset_top = 156.0
+offset_right = 1663.0
+offset_bottom = 206.0
+icon = ExtResource("8_qc0l7")
+expand_icon = true
+
+[node name="Color8Button" type="Button" parent="." unique_id=1929059673]
+editor_description = "启用Expand Icon（Icon Behavior下）才能改变大小"
+layout_mode = 0
+offset_left = 1621.0
+offset_top = 209.0
+offset_right = 1671.0
+offset_bottom = 259.0
+icon = ExtResource("9_8ywh5")
+expand_icon = true
+
+[node name="GenerateButton" type="Button" parent="." unique_id=2012584424]
+layout_mode = 0
+offset_left = 1674.0
+offset_top = 390.0
+offset_right = 1812.0
+offset_bottom = 443.0
+theme_override_font_sizes/font_size = 30
+text = "生成关卡"
+
+[node name="SaveButton" type="Button" parent="." unique_id=1581101195]
+layout_mode = 0
+offset_left = 1671.0
+offset_top = 459.0
+offset_right = 1816.0
+offset_bottom = 513.0
+theme_override_font_sizes/font_size = 30
+text = "保存关卡"
+
+[node name="ResetButton" type="Button" parent="." unique_id=1509309056]
+layout_mode = 0
+offset_left = 1674.0
+offset_top = 523.0
+offset_right = 1814.0
+offset_bottom = 580.0
+theme_override_font_sizes/font_size = 30
+text = "重置"
+icon = ExtResource("10_qh4m3")
+
+[node name="ExitPreviewButton" type="Button" parent="." unique_id=994655311]
+layout_mode = 0
+offset_left = 1629.0
+offset_top = 766.0
+offset_right = 1856.0
+offset_bottom = 842.0
+theme_override_font_sizes/font_size = 30
+text = "退出预览模式"
+
+[node name="PreviewButton" type="Button" parent="." unique_id=1480943243]
+layout_mode = 0
+offset_left = 1634.0
+offset_top = 768.0
+offset_right = 1860.0
+offset_bottom = 840.0
+theme_override_font_sizes/font_size = 30
+text = "进入预览模式"
+icon = ExtResource("10_meqiy")
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="BrushButton" to="." method="_on_brush_button_pressed"]
+[connection signal="pressed" from="EraserButton" to="." method="_on_eraser_button_pressed"]
+[connection signal="pressed" from="LockButton" to="." method="_on_lock_button_pressed"]
+[connection signal="pressed" from="CutButton" to="." method="_on_cut_button_pressed"]
+[connection signal="pressed" from="Color1Button" to="." method="_on_color1_button_pressed"]
+[connection signal="pressed" from="Color2Button" to="." method="_on_color2_button_pressed"]
+[connection signal="pressed" from="Color3Button" to="." method="_on_color3_button_pressed"]
+[connection signal="pressed" from="Color4Button" to="." method="_on_color4_button_pressed"]
+[connection signal="pressed" from="Color5Button" to="." method="_on_color5_button_pressed"]
+[connection signal="pressed" from="Color6Button" to="." method="_on_color6_button_pressed"]
+[connection signal="pressed" from="Color7Button" to="." method="_on_color7_button_pressed"]
+[connection signal="pressed" from="Color8Button" to="." method="_on_color8_button_pressed"]
+[connection signal="pressed" from="GenerateButton" to="." method="_on_generate_button_pressed"]
+[connection signal="pressed" from="SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="ResetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="pressed" from="ExitPreviewButton" to="." method="_on_exit_preview_button_pressed"]
+[connection signal="pressed" from="PreviewButton" to="." method="_on_preview_button_pressed"]

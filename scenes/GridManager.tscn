@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bccds5q784mkj" path="res://scripts/GridManager.gd" id="1_d8r4r"]
 
-[node name="GridManager" type="Control" unique_id=43443437]
+[node name="GridManager" type="Control" unique_id=43443437 groups=["grid_manager"]]
+editor_description = "所有子节点（Block、DemandBar、GridBorder）都是运行时由 generate_grid() 动态创建的"
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,22 +11,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_d8r4r")
-
-[node name="TitleLabel" type="Label" parent="." unique_id=2073434820]
-layout_mode = 0
-offset_left = 166.0
-offset_top = 29.0
-offset_right = 406.0
-offset_bottom = 99.0
-theme_override_font_sizes/font_size = 48
-text = "编辑关卡"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ToolContainer" type="VBoxContainer" parent="." unique_id=541413886]
-layout_mode = 0
-offset_left = 1430.0
-offset_top = 96.0
-offset_right = 1830.0
-offset_bottom = 746.0
-alignment = 1
