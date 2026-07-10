@@ -81,8 +81,8 @@ func _ready():
 	print("【编辑器】数据已初始化，等待 LevelTestRunner 生成棋盘...")
 	
 	# 如果 Global 里有上次编辑的数据，恢复它【自动保存】
-	# 如果 Global 里有上次编辑的数据，恢复它【自动保存】
-	if Global.current_edit_grid_data.size() > 0:
+	# 但跳过 grid_data 已存在的情况（说明 LevelParser 已加载蓝图数据）
+	if Global.current_edit_grid_data.size() > 0 and grid_data.size() == 0:
 		var w = Global.current_level_width
 		var h = Global.current_level_height
 		initialize_grid_data(w, h)
@@ -110,6 +110,13 @@ func _ready():
 		# 恢复描边
 		for y in range(h):
 			for x in range(w):
+				if grid_data[y][x] != 0:
+					add_stroke_if_needed(x, y, grid_data[y][x])
+	elif grid_data.size() > 0:
+		# LevelParser 已加载数据，只需更新需求条和描边
+		update_demand_bars()
+		for y in range(grid_data.size()):
+			for x in range(grid_data[0].size()):
 				if grid_data[y][x] != 0:
 					add_stroke_if_needed(x, y, grid_data[y][x])
 
@@ -717,20 +724,71 @@ func on_exit_preview_button_pressed():
 # tscn读取（levels/...）时直接读取参数然后初始化棋盘；
 # 2.自动保存功能
 func on_save_button_pressed():
+	# 编辑已有蓝图：直接保存，不弹窗
+	if Global.is_editing_existing_blueprint and Global.current_blueprint_path != "":
+		_save_to_blueprint()
+		return
+	
+	# 新建蓝图：打开 SaveDialog 让用户输入名字
 	var save_dialog = get_node_or_null("../SaveDialog")
 	if save_dialog:
 		save_dialog.visible = true
 		save_dialog.get_node("DialogPanel/NameInput").text = ""
+		save_dialog.get_node("DialogPanel/NameInput").editable = true
 		save_dialog.get_node("DialogPanel/ErrorLabel").visible = false
 	else:
 		save_level("custom_level_" + str(Time.get_unix_time_from_system()))
-# 确认保存
+
+func _save_to_blueprint():
+	var success = BlueprintSaver.save_from_controller(self, Global.current_blueprint_path, Global.current_blueprint_name)
+	if success:
+		_auto_save_to_global()
+		_show_toast("已保存")
+	else:
+		_show_toast("保存失败")
+
+func _show_toast(message: String):
+	var toast = Label.new()
+	toast.text = message
+	toast.horizontal_alignment = 1
+	toast.vertical_alignment = 1
+	toast.add_theme_color_override("font_color", Color.WHITE)
+	toast.add_theme_font_size_override("font_size", 24)
+	
+	var bg = ColorRect.new()
+	bg.color = Color(0, 0, 0, 0.7)
+	bg.size = Vector2(200, 50)
+	
+	bg.add_child(toast)
+	toast.anchors_preset = 15
+	toast.offset_left = 0
+	toast.offset_top = 0
+	toast.offset_right = 0
+	toast.offset_bottom = 0
+	
+	if grid_manager:
+		bg.position = Vector2(
+			(grid_manager.size.x - bg.size.x) / 2,
+			grid_manager.size.y * 0.8
+		)
+	else:
+		bg.position = Vector2(400, 500)
+	bg.z_index = 999
+	
+	get_parent().add_child(bg)
+	
+	var timer = get_tree().create_timer(1.5)
+	timer.timeout.connect(func():
+		bg.queue_free()
+	)
+
 func _on_save_confirmed(level_name: String):
 	var save_dialog = get_node_or_null("../SaveDialog")
 	if save_dialog:
 		save_dialog.visible = false
-	save_level(level_name, "blueprint")
-# 取消保存
+	_auto_save_to_global()
+	print("【保存】关卡已保存:", level_name)
+
 func _on_save_canceled():
 	var save_dialog = get_node_or_null("../SaveDialog")
 	if save_dialog:

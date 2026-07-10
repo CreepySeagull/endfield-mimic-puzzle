@@ -1,5 +1,24 @@
 【修复中】
-
+以恢复到之前可以正常完成编辑并保存到蓝图的功能为准。
+{
+	点击"保存关卡"按钮
+	↓
+	EditorController.on_save_button_pressed()
+		↓ 打开 SaveDialog，设置输入框状态（新建=可编辑，已有=不可编辑）
+	SaveDialog.visible = true
+		↓ 用户点"保存"
+	SaveDialog._on_save_button_pressed()
+		↓
+	已有蓝图 → 直接覆盖原路径
+	新建蓝图 → 校验名字 → 写入 res://levels/blueprint/<name>.json
+		↓
+	emit_signal("save_confirmed", level_name)
+	visible = false
+		↓
+	EditorController._on_save_confirmed()
+		↓
+	_auto_save_to_global()  同步 Global 数据
+}
 
 【预览功能-ai建议】
 流程：

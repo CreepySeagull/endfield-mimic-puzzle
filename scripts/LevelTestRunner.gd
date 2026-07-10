@@ -9,11 +9,14 @@ func _ready():
 	grid_manager = get_node("../GridManager")
 	editor_controller = get_node("../EditorController")
 	
+	## LevelTestRunner.gd 无条件生成测试数据会覆盖蓝图数据，导致无法打开蓝图关卡
+	# 增加判定，有蓝图数据时跳过测试数据生成
+	if Global.selected_level_path != "" or Global.current_edit_grid_data.size() > 0:
+		return
+	
 	if grid_manager:
 		print("成功找到 GridManager 节点！开始生成测试关卡...")
 		
-		# TODO 用户通过点击按键输入参数改变棋盘大小
-		# TODO 用户改变的大小参数还要保留不然重置棋盘会出bug
 		grid_manager.generate_grid(4, 4)
 		
 		var test_data = [
@@ -24,8 +27,6 @@ func _ready():
 		]
 		grid_manager.apply_level_data(test_data, editor_controller)
 
-		# 触发一次描边，让相邻同色块不画边、不同色或边界画边
-		# TODO 检查擦除描边代码→GridManager
 		for y in range(4):
 			for x in range(4):
 				if editor_controller and y < len(editor_controller.grid_data) and x < len(editor_controller.grid_data[y]):

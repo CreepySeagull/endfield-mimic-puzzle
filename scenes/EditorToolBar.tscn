@@ -22,14 +22,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fxfkj")
 
-[node name="BackButton" type="Button" parent="." unique_id=1943914073]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 47.0
-offset_right = 164.0
-offset_bottom = 78.0
-text = "返回"
-
 [node name="BrushButton" type="Button" parent="." unique_id=2119485279]
 layout_mode = 0
 offset_left = 1433.0
@@ -175,6 +167,7 @@ text = "重置"
 icon = ExtResource("10_qh4m3")
 
 [node name="ExitPreviewButton" type="Button" parent="." unique_id=994655311]
+visible = false
 layout_mode = 0
 offset_left = 1629.0
 offset_top = 766.0
@@ -193,7 +186,6 @@ theme_override_font_sizes/font_size = 30
 text = "进入预览模式"
 icon = ExtResource("10_meqiy")
 
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="BrushButton" to="." method="_on_brush_button_pressed"]
 [connection signal="pressed" from="EraserButton" to="." method="_on_eraser_button_pressed"]
 [connection signal="pressed" from="LockButton" to="." method="_on_lock_button_pressed"]

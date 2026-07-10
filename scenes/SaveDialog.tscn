@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c1xvd6j1guph0" path="res://scripts/SaveDialog.gd" id="1_a6iqd"]
 
 [node name="SaveDialog" type="Control" unique_id=43443437]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,42 +19,42 @@ offset_top = 384.0
 offset_right = 1173.0
 offset_bottom = 611.0
 
-[node name="NameInput" type="LineEdit" parent="." unique_id=1712160872]
+[node name="NameInput" type="LineEdit" parent="DialogPanel" unique_id=1712160872]
 layout_mode = 0
-offset_left = 758.0
-offset_top = 417.0
-offset_right = 1138.0
-offset_bottom = 496.0
+offset_left = 34.0
+offset_top = 33.0
+offset_right = 414.0
+offset_bottom = 112.0
 theme_override_font_sizes/font_size = 30
-text = "请输入关卡名称"
-alignment = 1
+placeholder_text = "请输入关卡名称"
 
-[node name="ErrorLabel" type="Label" parent="." unique_id=895002436]
+[node name="ErrorLabel" type="Label" parent="DialogPanel" unique_id=895002436]
 visible = false
 layout_mode = 0
-offset_left = 708.0
-offset_top = 338.0
-offset_right = 1152.0
-offset_bottom = 548.0
+offset_top = -46.0
+offset_right = 449.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
 
-[node name="SaveButton" type="Button" parent="." unique_id=523974433]
+[node name="SaveButton" type="Button" parent="DialogPanel" unique_id=523974433]
 layout_mode = 0
-offset_left = 788.0
-offset_top = 527.0
-offset_right = 936.0
-offset_bottom = 589.0
+offset_left = 64.0
+offset_top = 143.0
+offset_right = 212.0
+offset_bottom = 205.0
 theme_override_font_sizes/font_size = 30
 text = "保存"
 
-[node name="CancelButton" type="Button" parent="." unique_id=1195818966]
+[node name="CancelButton" type="Button" parent="DialogPanel" unique_id=1195818966]
 layout_mode = 0
-offset_left = 964.0
-offset_top = 523.0
-offset_right = 1107.0
-offset_bottom = 592.0
+offset_left = 240.0
+offset_top = 139.0
+offset_right = 383.0
+offset_bottom = 208.0
 theme_override_font_sizes/font_size = 30
 text = "取消"
 
-[connection signal="text_changed" from="NameInput" to="." method="_on_name_input_text_changed"]
-[connection signal="pressed" from="SaveButton" to="." method="_on_save_button_pressed"]
-[connection signal="pressed" from="CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="text_changed" from="DialogPanel/NameInput" to="." method="_on_name_input_text_changed"]
+[connection signal="pressed" from="DialogPanel/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="DialogPanel/CancelButton" to="." method="_on_cancel_button_pressed"]
