@@ -41,8 +41,7 @@ func _save_blueprint(file_path: String, level_name: String):
 	file.store_string(JSON.stringify(data, "  "))
 	file.close()
 	
-	# 保存成功后，确保编辑模式是已有蓝图模式
-	Global.is_editing_existing_blueprint = true
+	# 保存成功后，更新 Global 数据（但不修改编辑模式标识，让下次进入编辑时重新判断）
 	Global.current_blueprint_path = file_path
 	Global.current_blueprint_name = level_name
 	

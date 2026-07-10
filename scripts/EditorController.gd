@@ -779,7 +779,8 @@ func _show_toast(message: String):
 	
 	var timer = get_tree().create_timer(1.5)
 	timer.timeout.connect(func():
-		bg.queue_free()
+		if is_instance_valid(bg):
+			bg.queue_free()
 	)
 
 func _on_save_confirmed(level_name: String):

@@ -22,4 +22,7 @@ func _ready():
 		Global.selected_level_path = ""
 
 func _on_back_button_pressed():
-	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
+	if Global.is_editing_existing_blueprint:
+		get_tree().change_scene_to_file("res://scenes/Blueprint.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
