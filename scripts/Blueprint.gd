@@ -1,13 +1,8 @@
 extends Control
 
-# 返回键
 func _on_back_button_pressed():
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 
-## TODO 显示所有蓝图（循环遍历blueprint文件夹里的文件并输出预览图、蓝图名字）
-# 预览图能否在保存时发送快照解决
-# 使用统一展示UI
-# 改的LevelLists代码
 func _ready():
 	load_levels()
 
@@ -46,16 +41,43 @@ func add_level_item(display_name: String, file_path: String):
 	level_container.add_child(button)
 
 func _on_level_button_pressed(file_path: String):
+	var data = _load_blueprint(file_path)
+	if data:
+		Global.current_edit_grid_data = data["grid_data"]
+		Global.current_level_width = data["width"]
+		Global.current_level_height = data["height"]
+		Global.current_edit_locked_data = _coords_to_locked(data["locked_cells"], data["height"], data["width"])
+	
+	Global.is_editing_existing_blueprint = true
+	Global.current_blueprint_path = file_path
+	Global.current_blueprint_name = file_path.get_file().replace(".json", "")
 	Global.selected_level_path = file_path
-	print("选择关卡:", file_path)
+	
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
+func _load_blueprint(path: String):
+	var file = FileAccess.open(path, FileAccess.READ)
+	if not file:
+		print("【加载失败】无法打开文件:", path)
+		return null
+	
+	var json_text = file.get_as_text()
+	file.close()
+	
+	var json = JSON.new()
+	var result = json.parse(json_text)
+	if result != OK:
+		print("【加载失败】JSON解析错误:", json.error_string)
+		return null
+	
+	return json.data
 
-## 蓝图加载
-# 读取JSON初始化棋盘
-# 加一个 _load_blueprint(path) 函数：
-func _load_blueprint(path):
-	var content = FileAccess.get_file_as_string(path)
-	var data = JSON.parse_string(content)
-	#下面的editor_controller尚未声明
-	#grid_manager.apply_level_data(data["grid_data"], editor_controller)
+func _coords_to_locked(coords: Array, height: int, width: int) -> Array:
+	var locked = []
+	for y in range(height):
+		locked.append([])
+		for x in range(width):
+			locked[y].append(false)
+	for coord in coords:
+		locked[coord["y"]][coord["x"]] = true
+	return locked

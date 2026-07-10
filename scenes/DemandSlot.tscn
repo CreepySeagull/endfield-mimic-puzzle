@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://tv2aeq4fvdrv"]
 
 [node name="DemandSlot" type="Control" unique_id=43443437]
+editor_description = "原本是作为 DemandBar 内部用来显示单个数字+颜色的最小单元，但现在在实际的 DemandBar.gd 实现中，采用的是直接在脚本里创建 Label 节点的方式，所以目前这个场景没什么作用"
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

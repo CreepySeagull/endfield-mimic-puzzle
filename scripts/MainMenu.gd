@@ -4,8 +4,8 @@ func _on_start_button_pressed():
 	get_tree().change_scene_to_file("res://scenes/LevelList.tscn")
 
 func _on_edit_button_pressed():
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
-	# 新建蓝图模式，重置标识
+	#get_tree().change_scene_to_file("res://scenes/main.tscn")
+	## 新建蓝图模式，重置标识
 	Global.is_editing_existing_blueprint = false
 	Global.current_blueprint_path = ""
 	Global.current_blueprint_name = ""

@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://thobxqk8joy7" path="res://scenes/EditorToolBar.tscn" id="7_85g3d"]
 [ext_resource type="PackedScene" uid="uid://cvdexqjck3vky" path="res://scenes/SaveDialog.tscn" id="8_tipki"]
 
-[node name="mainEdit" type="Control" unique_id=43443437]
+[node name="Game" type="Control" unique_id=43443437]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

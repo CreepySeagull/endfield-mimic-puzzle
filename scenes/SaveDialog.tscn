@@ -11,39 +11,49 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_a6iqd")
 
-[node name="Background" type="ColorRect" parent="." unique_id=621349678]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.13385063, 0.32367522, 0.45801735, 1)
-
-[node name="BackButton" type="Button" parent="." unique_id=1943914073]
+[node name="DialogPanel" type="Panel" parent="." unique_id=243719908]
 layout_mode = 0
-offset_left = 64.0
-offset_top = 47.0
-offset_right = 164.0
-offset_bottom = 78.0
-text = "返回"
+offset_left = 724.0
+offset_top = 384.0
+offset_right = 1173.0
+offset_bottom = 611.0
 
-[node name="TitleLabel" type="Label" parent="." unique_id=2073434820]
+[node name="NameInput" type="LineEdit" parent="." unique_id=1712160872]
 layout_mode = 0
-offset_top = 50.0
-offset_right = 1920.0
-offset_bottom = 120.0
-theme_override_font_sizes/font_size = 48
-text = "蓝图界面（UI待添加）"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="LevelContainer" type="VBoxContainer" parent="." unique_id=541413886]
-layout_mode = 0
-offset_left = 235.0
-offset_top = 201.0
-offset_right = 635.0
-offset_bottom = 851.0
+offset_left = 758.0
+offset_top = 417.0
+offset_right = 1138.0
+offset_bottom = 496.0
+theme_override_font_sizes/font_size = 30
+text = "请输入关卡名称"
 alignment = 1
 
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[node name="ErrorLabel" type="Label" parent="." unique_id=895002436]
+visible = false
+layout_mode = 0
+offset_left = 708.0
+offset_top = 338.0
+offset_right = 1152.0
+offset_bottom = 548.0
+
+[node name="SaveButton" type="Button" parent="." unique_id=523974433]
+layout_mode = 0
+offset_left = 788.0
+offset_top = 527.0
+offset_right = 936.0
+offset_bottom = 589.0
+theme_override_font_sizes/font_size = 30
+text = "保存"
+
+[node name="CancelButton" type="Button" parent="." unique_id=1195818966]
+layout_mode = 0
+offset_left = 964.0
+offset_top = 523.0
+offset_right = 1107.0
+offset_bottom = 592.0
+theme_override_font_sizes/font_size = 30
+text = "取消"
+
+[connection signal="text_changed" from="NameInput" to="." method="_on_name_input_text_changed"]
+[connection signal="pressed" from="SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="CancelButton" to="." method="_on_cancel_button_pressed"]
