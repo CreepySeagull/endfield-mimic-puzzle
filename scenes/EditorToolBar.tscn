@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://d1dvm0ilbg2pv" path="res://assets/blocks/pink.png" id="9_8ywh5"]
 [ext_resource type="Texture2D" uid="uid://chnfsr4iexlj" path="res://assets/ui/Vector/Extra/icon_play_outline.svg" id="10_meqiy"]
 [ext_resource type="Texture2D" uid="uid://cyq87hbyv8op3" path="res://assets/ui/Vector/Extra/icon_repeat_outline.svg" id="10_qh4m3"]
+[ext_resource type="Texture2D" uid="uid://twl46ci3e21s" path="res://assets/ui/Vector/Blue/check_round_grey_circle.svg" id="12_saagg"]
 
 [node name="EditorToolBar" type="Control" unique_id=43443437]
 editor_description = "共 17 个子节点（4工具+1标签+8颜色+4操作）"
@@ -91,10 +92,10 @@ expand_icon = true
 [node name="Color4Button" type="Button" parent="." unique_id=450550475]
 editor_description = "启用Expand Icon（Icon Behavior下）才能改变大小"
 layout_mode = 0
-offset_left = 1559.0
-offset_top = 217.0
-offset_right = 1609.0
-offset_bottom = 267.0
+offset_left = 1553.0
+offset_top = 215.0
+offset_right = 1603.0
+offset_bottom = 265.0
 icon = ExtResource("5_h27ri")
 expand_icon = true
 
@@ -131,10 +132,10 @@ expand_icon = true
 [node name="Color8Button" type="Button" parent="." unique_id=1929059673]
 editor_description = "启用Expand Icon（Icon Behavior下）才能改变大小"
 layout_mode = 0
-offset_left = 1621.0
-offset_top = 209.0
-offset_right = 1671.0
-offset_bottom = 259.0
+offset_left = 1618.0
+offset_top = 219.0
+offset_right = 1668.0
+offset_bottom = 269.0
 icon = ExtResource("9_8ywh5")
 expand_icon = true
 
@@ -183,8 +184,20 @@ offset_top = 768.0
 offset_right = 1860.0
 offset_bottom = 840.0
 theme_override_font_sizes/font_size = 30
-text = "进入预览模式"
+text = "预览模式"
 icon = ExtResource("10_meqiy")
+expand_icon = true
+
+[node name="ToBlueprint" type="Button" parent="." unique_id=620202422]
+layout_mode = 0
+offset_left = 1637.0
+offset_top = 867.0
+offset_right = 1863.0
+offset_bottom = 939.0
+theme_override_font_sizes/font_size = 30
+text = "我的蓝图"
+icon = ExtResource("12_saagg")
+expand_icon = true
 
 [connection signal="pressed" from="BrushButton" to="." method="_on_brush_button_pressed"]
 [connection signal="pressed" from="EraserButton" to="." method="_on_eraser_button_pressed"]
@@ -203,3 +216,4 @@ icon = ExtResource("10_meqiy")
 [connection signal="pressed" from="ResetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="pressed" from="ExitPreviewButton" to="." method="_on_exit_preview_button_pressed"]
 [connection signal="pressed" from="PreviewButton" to="." method="_on_preview_button_pressed"]
+[connection signal="pressed" from="ToBlueprint" to="." method="_on_blueprint_button_pressed"]
