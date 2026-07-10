@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cvdexqjck3vky"]
 
-[ext_resource type="Script" uid="uid://xu811qaddnki" path="res://scripts/Blueprint.gd" id="1_a6iqd"]
+[ext_resource type="Script" uid="uid://c1xvd6j1guph0" path="res://scripts/SaveDialog.gd" id="1_a6iqd"]
 
-[node name="Blueprint" type="Control" unique_id=43443437]
+[node name="SaveDialog" type="Control" unique_id=43443437]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

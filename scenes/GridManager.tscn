@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bw0nu5hl1q0a5"]
 
-[ext_resource type="Script" uid="uid://xu811qaddnki" path="res://scripts/Blueprint.gd" id="1_d8r4r"]
+[ext_resource type="Script" uid="uid://bccds5q784mkj" path="res://scripts/GridManager.gd" id="1_d8r4r"]
 
 [node name="GridManager" type="Control" unique_id=43443437]
 layout_mode = 3

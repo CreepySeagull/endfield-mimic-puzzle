@@ -1,0 +1,32 @@
+【修复中】
+
+
+【预览功能-ai建议】
+流程：
+编辑模式（画方块）
+	↓ 点击"预览"按钮
+	↓
+保存当前图形数据（snapshot）
+保存当前需求条数字（作为通关判定标准）
+	↓
+切换到预览模式
+	├─ 棋盘清空（只保留需求条数字，锁定不可改）
+	├─ 同色方块分割成独立拼图块，显示在侧边栏
+	└─ 玩家拖拽拼图块到棋盘上拼接
+	↓
+玩家拼接完成
+	↓
+比较当前棋盘数据 vs 保存的snapshot
+	├─ 完全一致 → 通关祝贺 + "是否上传到creative？"
+	│   ├─ 上传 → 复制JSON到res://levels/creative/
+	│   └─ 取消 → "您创建的拼图已保存到蓝图中"
+	└─ 不一致 → 继续拼接
+
+第1步：在 Global.gd 中添加预览模式变量
+第2步：在 EditorController.gd 中实现 split_into_pieces() 分割算法
+第3步：在 EditorController.gd 中修改 on_preview_button_pressed() 保存快照
+第4步：搭建 Preview.tscn 场景结构（GameBoard + Sidebar）
+第5步：新建 PieceDraggable.gd 脚本实现拖拽
+第6步：在 Preview.gd 中实现棋盘生成 + 拼图块生成 + 接收拖拽
+第7步：实现 check_victory() 通关判定
+第8步：实现上传到 creative 的逻辑

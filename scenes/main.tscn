@@ -4,8 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://bw0nu5hl1q0a5" path="res://scenes/GridManager.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://ddtchx0bux8yd" path="res://scenes/DemandBar.tscn" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://tv2aeq4fvdrv" path="res://scenes/DemandSlot.tscn" id="4_tbgi4"]
+[ext_resource type="Script" uid="uid://dncv38wnk48b1" path="res://scripts/LevelTestRunner.gd" id="5_o6xl0"]
+[ext_resource type="Script" uid="uid://cq2stvfoxvous" path="res://scripts/EditorController.gd" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://thobxqk8joy7" path="res://scenes/EditorToolBar.tscn" id="7_85g3d"]
+[ext_resource type="PackedScene" uid="uid://cvdexqjck3vky" path="res://scenes/SaveDialog.tscn" id="8_tipki"]
 
-[node name="main" type="Control" unique_id=43443437]
+[node name="mainEdit" type="Control" unique_id=43443437]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,6 +42,18 @@ layout_mode = 1
 layout_mode = 1
 
 [node name="DemandSlot" parent="." unique_id=1492400848 instance=ExtResource("4_tbgi4")]
+layout_mode = 1
+
+[node name="LevelTestRunner" type="Node" parent="." unique_id=200665683]
+script = ExtResource("5_o6xl0")
+
+[node name="EditorController" type="Node" parent="." unique_id=1525357209]
+script = ExtResource("6_tipki")
+
+[node name="EditorToolBar" parent="." unique_id=133655519 instance=ExtResource("7_85g3d")]
+layout_mode = 1
+
+[node name="SaveDialog" parent="." unique_id=2093931583 instance=ExtResource("8_tipki")]
 layout_mode = 1
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
